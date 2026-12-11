@@ -60,7 +60,7 @@ Staging preview: not the live cpcscouting.org site. Some links, forms and dates 
 </div>
 <a href="join/" class="btn-red" style="background:#ce1126;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:6px">Join &amp; Be Prepared. For Life.</a>
 </nav>
-</header>
+</header><div data-holiday-banner role="region" aria-label="Holiday office closures" style="background:#ff6200;color:#1A1A1A"><div style="max-width:1240px;margin:0 auto;padding:14px 56px 14px 24px;position:relative;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.45"><strong style="font-weight:800;text-transform:uppercase;letter-spacing:0.04em">Holiday Office Closures:</strong><span>The CPC Office and Scout Shop will be closed December 24th &amp; 25th and January 1st.</span><button type="button" data-holiday-close aria-label="Close this notice" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#1A1A1A;font-size:26px;line-height:1;cursor:pointer;padding:4px 8px">×</button></div></div>
 
 <section style="position:relative;background-color:#1B2D40;color:#FFFFFF;overflow:hidden">
 <sc-for list="{{heroes}}" as="h" hint-placeholder-count="5"><div class="hbg {{h.cls}}" style="opacity:{{h.op}}" role="img" aria-label="{{h.alt}}"></div></sc-for>
@@ -560,6 +560,6 @@ return Component;
 });
 DC.start("__page");
 </script>
-<script src="yt-inline.js" defer></script><script src="search.js" defer></script><div class="gtranslate_wrapper"></div><script>window.gtranslateSettings={"default_language":"en","native_language_names":true,"languages":["en","es"],"wrapper_selector":".gtranslate_wrapper","switcher_horizontal_position":"right","switcher_vertical_position":"bottom","float_switcher_open_direction":"top","alt_flags":{"en":"usa","es":"mexico"}}</script><script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+<script src="yt-inline.js" defer></script><script src="search.js" defer></script><style>html.cpc-no-holiday [data-holiday-banner]{display:none!important}</style><script>(function(){var END=Date.parse("2027-01-02T00:00:00-08:00"),K="cpc-holiday-2026",h=document.documentElement;try{if(Date.now()>=END||localStorage.getItem(K)==="x")h.classList.add("cpc-no-holiday")}catch(e){if(Date.now()>=END)h.classList.add("cpc-no-holiday")}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-holiday-close]");if(!b)return;h.classList.add("cpc-no-holiday");try{localStorage.setItem(K,"x")}catch(e){}});})();</script><div class="gtranslate_wrapper"></div><script>window.gtranslateSettings={"default_language":"en","native_language_names":true,"languages":["en","es"],"wrapper_selector":".gtranslate_wrapper","switcher_horizontal_position":"right","switcher_vertical_position":"bottom","float_switcher_open_direction":"top","alt_flags":{"en":"usa","es":"mexico"}}</script><script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
 </body>
 </html>
