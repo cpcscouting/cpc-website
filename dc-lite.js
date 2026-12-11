@@ -138,6 +138,9 @@
   function patch(o, n, inst) {
     if (o.nodeType === 3 || o.nodeType === 8) { if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; return; }
     if (o.getAttribute('data-dc-key') && inst.__kids[o.getAttribute('data-dc-key')] && inst.__kids[o.getAttribute('data-dc-key')].host === o) return;
+    // Leave third-party embeds alone (HubSpot form frames and their mount points): their attributes and
+    // children are written by HubSpot's script, and resetting them on re-render makes the form reload.
+    if (o.hasAttribute('data-hs-mount') || o.hasAttribute('data-dc-ignore') || (o.classList && o.classList.contains('hs-form-frame'))) return;
     var i, a;
     for (i = o.attributes.length - 1; i >= 0; i--) { a = o.attributes[i].name; if (!n.hasAttribute(a)) o.removeAttribute(a); }
     for (i = 0; i < n.attributes.length; i++) { a = n.attributes[i]; if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value); }

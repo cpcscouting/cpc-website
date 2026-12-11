@@ -277,14 +277,31 @@ class Component extends DCLogic {
   }
   componentDidUpdate() { if (this.state && this.state.live && this.state.mode === 'form') setTimeout(() => this.mountHs(), 30); }
   mountHs() {
+    // Dec 10, 2026 fix for the form "refreshing": build the HubSpot frame ONCE per page and reuse it, and load
+    // HubSpot's embed script at most once (plus one fallback). Re-adding the frame and a cache-busted copy of the
+    // script on every re-render made several copies of HubSpot's script fight over the same form and reload it.
     try {
-      const m = document.querySelector('[data-hs-mount]'); if (!m || m.querySelector('.hs-form-frame')) return;
-      const d = document.createElement('div'); d.className = 'hs-form-frame';
-      d.setAttribute('data-region', 'na2'); d.setAttribute('data-form-id', '7470bf15-db88-4520-9ce9-c3f86b642ec3'); d.setAttribute('data-portal-id', '244230178');
-      m.appendChild(d);
-      const s = document.createElement('script'); s.src = 'https://js-na2.hsforms.net/forms/embed/244230178.js?t=' + Date.now(); s.defer = true; document.body.appendChild(s);
+      const m = document.querySelector('[data-hs-mount]'); if (!m) return;
+      let w = window.__cpcFixHs;
+      if (!w) {
+        w = document.createElement('div');
+        const d = document.createElement('div'); d.className = 'hs-form-frame';
+        d.setAttribute('data-region', 'na2'); d.setAttribute('data-form-id', '7470bf15-db88-4520-9ce9-c3f86b642ec3'); d.setAttribute('data-portal-id', '244230178');
+        w.appendChild(d); window.__cpcFixHs = w;
+      }
+      if (w.parentNode !== m) m.appendChild(w);
+      const SRC = 'https://js-na2.hsforms.net/forms/embed/244230178.js';
+      const had = !!document.querySelector('script[src^="' + SRC + '"]');
+      if (!had) { const s = document.createElement('script'); s.src = SRC; s.defer = true; document.body.appendChild(s); }
+      else if (!window.__cpcFixHsRetry) {
+        // The page already loaded HubSpot (e.g. a newsletter form) before this frame existed: if it hasn't drawn
+        // the form after a moment, load the script one more time, once.
+        window.__cpcFixHsRetry = true;
+        setTimeout(() => { if (!w.querySelector('iframe')) { const s = document.createElement('script'); s.src = SRC + '?retry=1'; s.defer = true; document.body.appendChild(s); } }, 1500);
+      }
     } catch (e) {}
   }
+
   componentWillUnmount() { this.stopPoint(); try { document.removeEventListener('keydown', this.onKey); } catch (e) {} }
   toggleVol() {
     const on = !(this.state && this.state.vol);
