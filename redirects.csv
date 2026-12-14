@@ -18,3 +18,6 @@ old_url,new_url,status,notes
 /members/districts/spirit-lake/,/about/districts/spirit-lake/,301,
 /members/districts/timberline/,/about/districts/timberline/,301,
 /about/safety-culture/,/about/safeguarding-youth/,301,old Safety Culture page replaced by Safeguarding Youth (Dec 9 2026)
+/cpc-alumni-association/camp-staff-alumni/,/role/scouting-alumnus/camp-alumni/,301,old camp alumni hub
+/cpc-alumni-association/camp-staff-alumni/camp-meriwether/,/role/scouting-alumnus/camp-alumni/camp-meriwether/,301,old Meriwether alumni page
+/about/spirt-lake-boy-scout-camp/,/role/scouting-alumnus/camp-alumni/spirit-lake/,301,old Spirit Lake page (misspelled slug)
