@@ -22,6 +22,7 @@ h1,h2,h3{font-family:helvetica-neue-lt-pro-cond,'Helvetica Neue LT Std','Roboto 
 .hb3{background-image:url(assets/eb3302e4709de5daae85caa5ac2f8bee.webp);background-position:60% 35%}
 .hb4{background-image:url(assets/ab6c37777b26f163c224e4560dc2aca1.webp);background-position:60% 30%}
 .hb5{background-image:url(assets/95b0d71d934b6c94285a4403c041d1ca.webp);background-position:70% 40%}
+.hb6{background-image:url(assets/6fe9799f82b5ee11ec6e92b923cbf166.jpg);background-position:62% 30%}
 .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,26,51,.82) 0%,rgba(0,26,51,.55) 45%,rgba(0,26,51,.1) 80%)}
 /*iam-nav*/.iam{position:relative;z-index:60}.iam-caret{font-size:11px;margin-left:5px}.iam-menu{display:none;position:absolute;left:-14px;top:100%;padding-top:12px;min-width:260px}.iam:hover .iam-menu,.iam:focus-within .iam-menu{display:block}.iam-list{background:#FFFFFF;border-top:4px solid #ce1126;border-radius:8px;box-shadow:0 14px 34px rgba(0,20,51,.28);padding:8px}.iam-list a{display:block;padding:10px 12px;border-radius:6px;color:#003366;text-decoration:none;font-weight:700;font-size:15px}.iam-list a span{display:block;font-weight:500;font-size:12px;color:#515354;margin-top:2px}.iam-list a:hover,.iam-list a:focus{background:#EEF2F7}/*btn-hover*/a.b-red,a.b-navy,a.b-green,a.b-ghost,a.b-outline,a.b-white{transition:background-color .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease}@media (hover:hover) and (pointer:fine){a.b-red:hover{background:#9E0D1D !important;text-decoration:none !important;box-shadow:0 4px 12px rgba(158,13,29,.3)}a.b-navy:hover{background:#0A4F8F !important;text-decoration:none !important;box-shadow:0 4px 12px rgba(0,51,102,.3)}a.b-green:hover{background:#355A40 !important;text-decoration:none !important}a.b-ghost:hover{background:#FFFFFF !important;color:#003366 !important;border-color:#FFFFFF !important;text-decoration:none !important}a.b-outline:hover{background:#003366 !important;color:#FFFFFF !important;border-color:#003366 !important;text-decoration:none !important}a.b-white:hover{background:#D6CEBD !important;text-decoration:none !important}}a.b-red:focus-visible,a.b-navy:focus-visible,a.b-green:focus-visible,a.b-ghost:focus-visible,a.b-outline:focus-visible,a.b-white:focus-visible{outline:none;box-shadow:0 0 0 3px #FFFFFF,0 0 0 6px #003366}@media (prefers-reduced-motion:reduce){a.b-red,a.b-navy,a.b-green,a.b-ghost,a.b-outline,a.b-white{transition:none}}/*social*/.social-ico{transition:background-color .15s ease,color .15s ease}@media (hover:hover) and (pointer:fine){.social-ico:hover{background:#FFFFFF!important;color:#003366!important}.social-ico:hover .ico-in{fill:#FFFFFF}}.social-ico:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}</style>
 
@@ -63,7 +64,7 @@ Staging preview: not the live cpcscouting.org site. Some links, forms and dates 
 </header><div data-holiday-banner data-alert-id="holiday-2027-jan1" role="region" aria-label="Site alert" style="background:#ff6200;color:#FFFFFF"><div style="max-width:1240px;margin:0 auto;padding:14px 56px 14px 24px;position:relative;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;text-align:center;font-size:19px;font-weight:700;line-height:1.45"><strong style="font-weight:800;text-transform:uppercase;letter-spacing:0.04em">Holiday Office Closures:</strong><span>The CPC Office and Scout Shop will be closed January 1st.</span><button type="button" data-holiday-close aria-label="Close this notice" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:inherit;font-size:26px;line-height:1;cursor:pointer;padding:4px 8px">×</button></div></div>
 
 <section style="position:relative;background-color:#1B2D40;color:#FFFFFF;overflow:hidden">
-<sc-for list="{{heroes}}" as="h" hint-placeholder-count="5"><div class="hbg {{h.cls}}" style="opacity:{{h.op}}" role="img" aria-label="{{h.alt}}"></div></sc-for>
+<sc-for list="{{heroes}}" as="h" hint-placeholder-count="6"><div class="hbg {{h.cls}}" style="opacity:{{h.op}}" role="img" aria-label="{{h.alt}}"></div></sc-for>
 <div class="scrim" aria-hidden="true"></div>
 <div style="position:relative;max-width:1240px;margin:0 auto;padding:120px 24px 136px;display:flex;flex-direction:column;gap:24px">
 <span style="font-family:helvetica-neue-lt-pro-cond,'Helvetica Neue LT Std','Roboto Condensed',Arial,sans-serif;font-size:24px;font-weight:700;color:#FFFFFF">Prepared. For Life.</span>
@@ -346,15 +347,15 @@ DC.register("__page", function () {
 class Component extends DCLogic {
   componentDidMount() {
     this.timer = setInterval(() => {
-      this.setState({ idx: (((this.state && this.state.idx) || 0) + 1) % 5 });
+      this.setState({ idx: (((this.state && this.state.idx) || 0) + 1) % 6 });
     }, 6000);
   }
   componentWillUnmount() { clearInterval(this.timer); }
   renderVals() {
-    const shots = ['An Eagle Scout salutes in front of the American flag', 'Scouts shout with joy whitewater rafting', 'Four Cub Scouts in life jackets holding paddles', 'Scouts salute as the flag is raised at camp', 'A Scout building with a 3D printer in a robotics lab'];
+    const shots = [['hb1', 'An Eagle Scout salutes in front of the American flag'], ['hb6', 'Cub Scouts and their leaders look up in wonder on a forest hike'], ['hb2', 'Scouts shout with joy whitewater rafting'], ['hb3', 'Four Cub Scouts in life jackets holding paddles'], ['hb4', 'Scouts salute as the flag is raised at camp'], ['hb5', 'A Scout building with a 3D printer in a robotics lab']];
     const idx = (this.state && this.state.idx) || 0;
     return {
-      heroes: shots.map((alt, i) => ({ cls: 'hb' + (i + 1), op: i === idx ? 1 : 0, alt: alt })),
+      heroes: shots.map((s, i) => ({ cls: s[0], op: i === idx ? 1 : 0, alt: s[1] })),
       dots: shots.map((s, i) => ({ style: 'width:' + (i === idx ? '32px' : '10px') + ';height:10px;border-radius:5px;background:' + (i === idx ? '#ce1126' : '#FFFFFF66') + ';transition:width .4s' })),
       paths: [
         { name: 'Cub Scouts', href: 'programs/cub-scouts/', ages: 'Grades K–5', img: 'assets/eff127bd35c7c3715d7782ef358cc7aa.webp', photo: 'Three Cub Scouts laughing together outdoors', promise: 'Prepared for adventure, teamwork and everything tomorrow brings.' },
