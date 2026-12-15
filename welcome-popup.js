@@ -23,6 +23,7 @@
 
   function show() {
     if (document.querySelector('.cpcw-back')) return;
+    if (document.querySelector('.w10-back')) { setTimeout(show, 1000); return; }  // wait for the Why 10 Essentials popup
     var trigger = document.querySelector('[data-nav="iam"] .iam-btn');
     if (!trigger) return;
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
