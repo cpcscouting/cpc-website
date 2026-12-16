@@ -200,3 +200,6 @@
 
 // Welcome Sheet Builder: grow the embedded frame to fit the app (Dec 8, 2026)
 window.addEventListener('message',function(e){var h=e.data&&e.data.wsbHeight;if(!h)return;var f=document.querySelector('iframe[title="Welcome Sheet Builder"]');if(f&&e.source===f.contentWindow)f.style.height=Math.max(900,Math.ceil(h)+4)+'px';});
+
+// Pack Mentor / Troop Mentor (Dec 15, 2026): grow the app frame to fit, and bring its top into view when the app changes screens
+window.addEventListener('message',function(e){var d=e.data;if(!d||!(d.appHeight||d.appTop))return;var fs=document.querySelectorAll('iframe[data-app-frame]'),f=null;for(var i=0;i<fs.length;i++)if(fs[i].contentWindow===e.source)f=fs[i];if(!f)return;if(d.appHeight)f.style.height=Math.max(320,Math.ceil(d.appHeight)+4)+'px';if(d.appTop){var r=f.getBoundingClientRect();if(r.top<0)window.scrollBy({top:r.top-110,behavior:'smooth'});}});
