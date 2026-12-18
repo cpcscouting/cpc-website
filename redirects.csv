@@ -37,3 +37,6 @@ old_url,new_url,status,notes
 /podcast,/about/field-notes/#podcast,301,old page now on the new site (Dec 17 2026 sweep)
 /campmasterportal/,/adventures/support-camp/campmaster/,301,old Campmaster Portal (Dec 17 2026)
 /campstewardship/,/adventures/support-camp/campmaster/,301,old Campmaster/stewardship link (Dec 17 2026)
+/about/outdoor-committees/,/adventures/outdoor-program/,301,Outdoor Committees renamed Outdoor Program and moved under Adventures (Dec 17 2026)
+/about/outdoor-committees/fishing/,/adventures/outdoor-program/fishing/,301,Outdoor Committees renamed Outdoor Program and moved under Adventures (Dec 17 2026)
+/about/outdoor-committees/range-and-target/,/adventures/outdoor-program/range-and-target/,301,Outdoor Committees renamed Outdoor Program and moved under Adventures (Dec 17 2026)
