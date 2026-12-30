@@ -137,12 +137,13 @@ Staging preview: not the live cpcscouting.org site. Some links, forms and dates 
 </sc-for>
 </ol><div style="margin-top:24px;background:#F4F1EA;border:1px solid #D6CEBD;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px">
 <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px"><h2 style="font-size:28px;line-height:1.05;color:#003366">Your Upcoming Trainings &amp; Events</h2><a href="../../../../events/" style="font-weight:700;color:#ce1126">See the full council calendar →</a></div>
-<p style="margin:0;font-size:15px;color:#515354;line-height:1.55">Trainings and events for troop committee chairs. [Dated items will pull from the council calendar.]</p>
+<p style="margin:0;font-size:15px;color:#515354;line-height:1.55">Trainings and events for troop committee chairs.</p>
 <ul style="list-style:none;margin:0;padding:0;background:#FFFFFF;border-radius:10px;overflow:hidden">
-<sc-for list="{{events}}" as="ev" hint-placeholder-count="5">
+<sc-for list="{{events}}" as="ev" hint-placeholder-count="2">
 <li style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:16px 20px;border-bottom:1px solid #E9E9E4"><span style="font-weight:600;color:#003366">{{ev.name}}</span><span style="color:#515354">{{ev.date}}</span></li>
 </sc-for>
 </ul>
+<!--role-embed--><div data-dc-ignore style="width:100%;height:500px;overflow:hidden;border-radius:10px;background:#FFFFFF"><iframe src="https://scoutingevent.com/492/Calendar/3/Embed?filter=0&amp;filter-event-type[]=event&amp;filter-event-type[]=meeting&amp;filter-preset[]=757" title="Upcoming trainings and events calendar" loading="lazy" style="width:100%;height:100%;border:0"></iframe></div><!--/role-embed-->
 </div></div>
 </section>
 <section style="background:#FFFFFF;border-top:1px solid #E9E9E4;border-bottom:1px solid #E9E9E4">
@@ -403,7 +404,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const ITEMS = [{"t": "Lead the troop committee and coordinate adult support."}, {"t": "Recruit and train qualified adult leaders."}, {"t": "Ensure all troop policies align with Scouting America standards."}, {"t": "Work closely with the Scoutmaster to support troop goals."}, {"t": "Oversee annual recharter and membership renewals."}, {"t": "Approve the troop budget and fundraising plans."}, {"t": "Preside over monthly committee meetings."}, {"t": "Ensure troop has adequate equipment and facilities."}, {"t": "Encourage parent participation and volunteerism."}, {"t": "Serve as the key contact with the chartered organization representative."}];
-    const EVENTS = [{"name": "Safeguarding Youth Training (online, renews every 12 months)", "date": "Anytime at my.Scouting.org"}, {"name": "Committee Chair Position-Specific Training (online)", "date": "Anytime in the Learn Center"}, {"name": "District Roundtable", "date": "[Monthly · date and location]"}, {"name": "University of Scouting", "date": "[Date · location]"}, {"name": "Annual unit renewal window", "date": "[Before your charter expires]"}];
+    const EVENTS = [{"name": "Safeguarding Youth Training (online, renews every 12 months)", "date": "Anytime at my.Scouting.org"}, {"name": "Committee Chair Position-Specific Training (online)", "date": "Anytime in the Learn Center"}];
     const done = (this.state && this.state.done) || {};
     const pad = (n) => (n < 10 ? '0' : '') + n;
     const ymd = (d) => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
